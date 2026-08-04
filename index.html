@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wojna Miast — Drop Physics Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Status połączenia (mały, dyskretny, w rogu) -->
+    <div id="connectionStatus" class="connection-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Łączenie...</span>
+    </div>
+
+    <!-- Nagłówek -->
+    <header class="game-header">
+      <h1 class="game-title">WOJNA MIAST</h1>
+      <p class="game-subtitle">Wpisz nazwę swojego miasta na czacie</p>
+    </header>
+
+    <!-- Panel 4 aktywnych miast -->
+    <div id="citiesPanel" class="cities-panel">
+      <!-- Karty miast generowane dynamicznie przez JS -->
+    </div>
+
+    <!-- Główna scena: canvas z fizyką kulek + wizualne naczynie -->
+    <main class="stage">
+      <div class="vessel-wrapper">
+        <div class="vessel-glow"></div>
+        <canvas id="physicsCanvas"></canvas>
+        <div class="vessel-outline" id="vesselOutline"></div>
+      </div>
+    </main>
+
+    <!-- Kontener popupów (gifty, followy) -->
+    <div id="popupContainer" class="popup-container"></div>
+
+    <!-- Stopka z instrukcją ekonomii -->
+    <footer class="game-footer">
+      <div class="legend">
+        <span><strong>Komentarz</strong> = 1 kulka</span>
+        <span class="dot">•</span>
+        <span><strong>100 ❤</strong> = 1 kulka</span>
+        <span class="dot">•</span>
+        <span><strong>Follow</strong> = 5 kulek</span>
+        <span class="dot">•</span>
+        <span><strong>Róża</strong> = 10 kulek</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Panel debugowania (widoczny tylko po dodaniu ?debug=1 do URL) -->
+  <div id="debugPanel" class="debug-panel hidden">
+    <h3>Panel testowy</h3>
+    <input id="debugCity" type="text" placeholder="Nazwa miasta" value="Warszawa" />
+    <input id="debugNick" type="text" placeholder="Nick" value="test_user" />
+    <div class="debug-buttons">
+      <button data-action="comment">+ Komentarz (1)</button>
+      <button data-action="like">+ Like (1)</button>
+      <button data-action="follow">+ Follow (5)</button>
+      <button data-action="rose">+ Róża (10)</button>
+      <button data-action="gift">+ Gift 100 monet (1000)</button>
+    </div>
+  </div>
+
+  <!-- Matter.js — silnik fizyki 2D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
