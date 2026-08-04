@@ -1,0 +1,19 @@
+{
+  "name": "wojna-miast-drop-physics",
+  "version": "1.0.0",
+  "description": "TikTok Live Interactive Game: Wojna Miast (Drop Physics Edition)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "tiktok-live-connector": "^1.2.3"
+  },
+  "license": "MIT"
+}
